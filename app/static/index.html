@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="brand">TRL Bypass</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-mark">TRL</span>
+            <span class="brand-name">Bypass</span>
+        </div>
+        <div class="topbar-right">
+            <div class="topbar-meta">
+                <span class="status-dot" id="healthDot"></span>
+                <span id="healthText" data-i18n="health.checking">Checking API…</span>
+            </div>
+            <button id="langBtn" class="lang-btn" title="Switch language">
+                <span id="langLabel">العربية</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h1 data-i18n="tagline">Link Processing Console</h1>
+            <p class="subtitle" data-i18n="subtitle">
+                Process allowed links through modular providers.
+                No ad / key / paywall bypass is performed.
+            </p>
+        </section>
+
+        <section class="panel">
+            <div class="tabs" role="tablist">
+                <button class="tab active" data-mode="single" role="tab" data-i18n="tabs.single">Single</button>
+                <button class="tab" data-mode="bulk" role="tab" data-i18n="tabs.bulk">Bulk</button>
+            </div>
+
+            <div id="singleField" class="field">
+                <label for="singleUrl" data-i18n="field.url">URL</label>
+                <input type="url" id="singleUrl"
+                       data-i18n-placeholder="placeholder.url"
+                       placeholder="https://example.com/..."
+                       autocomplete="off" spellcheck="false">
+            </div>
+
+            <div id="bulkField" class="field hidden">
+                <label for="bulkUrls" data-i18n="field.urls">URLs (one per line)</label>
+                <textarea id="bulkUrls" rows="6" spellcheck="false"
+                          data-i18n-placeholder="placeholder.urls"
+                          placeholder="https://example.com/a&#10;https://example.com/b"></textarea>
+                <label for="bulkKey" class="mt" data-i18n="field.api_key">API Key (required for bulk)</label>
+                <input type="password" id="bulkKey"
+                       data-i18n-placeholder="placeholder.api_key"
+                       placeholder="trl_..."
+                       autocomplete="off" spellcheck="false">
+                <p class="hint" data-i18n="hint.bulk_key">
+                    Bulk mode requires an API key with bulk permission.
+                    Contact the administrator to obtain one.
+                </p>
+            </div>
+
+            <div class="actions">
+                <button id="bypassBtn" class="btn-primary">
+                    <span class="btn-label" data-i18n="button.bypass">Bypass</span>
+                </button>
+                <button id="clearBtn" class="btn-ghost" data-i18n="button.clear">Clear</button>
+            </div>
+        </section>
+
+        <section class="panel results-panel">
+            <div class="results-header">
+                <h2 data-i18n="results.title">Results</h2>
+                <span class="results-count" id="resultsCount">0</span>
+            </div>
+            <div id="results" class="results-list">
+                <div class="empty" data-i18n="results.empty">No results yet.</div>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2 data-i18n="providers.title">Supported Services</h2>
+            <p class="hint" data-i18n="providers.hint">
+                Providers marked implemented are live. Planned providers are not yet active.
+            </p>
+            <div id="providersList" class="providers-list">
+                <div class="empty" data-i18n="providers.loading">Loading providers…</div>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2 data-i18n="api.title">API Information</h2>
+            <table class="api-table">
+                <thead>
+                    <tr>
+                        <th data-i18n="api.method">Method</th>
+                        <th data-i18n="api.endpoint">Endpoint</th>
+                        <th data-i18n="api.description">Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>GET</td>
+                        <td>/api/health</td>
+                        <td data-i18n="api.health">Liveness probe</td>
+                    </tr>
+                    <tr>
+                        <td>POST</td>
+                        <td>/api/bypass/single</td>
+                        <td data-i18n="api.single">Process one URL (anonymous allowed)</td>
+                    </tr>
+                    <tr>
+                        <td>POST</td>
+                        <td>/api/bypass/bulk</td>
+                        <td data-i18n="api.bulk">Process up to 100 URLs (API key required)</td>
+                    </tr>
+                    <tr>
+                        <td>GET</td>
+                        <td>/api/providers</td>
+                        <td data-i18n="api.providers">List providers and their status</td>
+                    </tr>
+                    <tr>
+                        <td>POST</td>
+                        <td>/api/admin/keys</td>
+                        <td data-i18n="api.admin_create">Create API key (admin token required)</td>
+                    </tr>
+                    <tr>
+                        <td>GET</td>
+                        <td>/api/admin/keys</td>
+                        <td data-i18n="api.admin_list">List API keys (admin token required)</td>
+                    </tr>
+                    <tr>
+                        <td>DELETE</td>
+                        <td>/api/admin/keys/&lt;id&gt;</td>
+                        <td data-i18n="api.admin_delete">Revoke API key (admin token required)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <span data-i18n="footer.version">TRL Bypass · v0.3.0</span>
+        <span data-i18n="footer.notice">Allowed links only</span>
+    </footer>
+
+    <script src="/static/js/i18n.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
